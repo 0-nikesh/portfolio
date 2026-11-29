@@ -6,6 +6,7 @@ export default function TravelSection() {
   return (
     <section id="travel" className="border-t border-white/10 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
+        <a href="/#about" className="mb-6 inline-block text-sm text-cyan-200 underline underline-offset-4">Back to interests</a>
         <h2 className="section-title">Travel stories</h2>
         <ol className="ml-2 space-y-8 border-l border-cyan-200/25">
           {timeline.length === 0 && (

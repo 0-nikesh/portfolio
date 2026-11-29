@@ -5,6 +5,7 @@ import './styles.css'
 import App from './App'
 import Home from './pages/Home'
 import Project from './pages/Project'
+import TravelSection from './components/TravelSection'
 
 const router = createBrowserRouter([
   {
@@ -12,6 +13,7 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <Home /> },
+      { path: 'travel', element: <main><TravelSection /></main> },
       { path: 'project/:slug', element: <Project /> },
     ],
   },

@@ -76,21 +76,28 @@
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
-#travel { scroll-margin-top: 4rem; }
-
 .interest-tile {
+  position: relative;
   min-width: 0;
   transition: border-color 220ms ease, background-color 220ms ease;
 }
 
-.interest-tile:hover {
+.interest-tile:hover,
+.interest-tile:focus-within {
   border-color: rgb(165 243 252 / 45%);
   background-color: rgb(34 211 238 / 9%);
 }
 
+.interest-link::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .portrait-enter { animation: portrait-enter 650ms ease-out both; }
-  .interest-tile:hover .interest-icon { animation: interest-pop 450ms ease-out; }
+  .interest-tile:hover .interest-icon,
+  .interest-tile:focus-within .interest-icon { animation: interest-pop 450ms ease-out; }
 }
 
 @keyframes portrait-enter {

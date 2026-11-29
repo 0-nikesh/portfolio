@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { categories, projects } from '../data/projects'
 import SkillsSection from '../components/SkillsSection'
-import TravelSection from '../components/TravelSection'
 import { experience } from '../data/experience'
 
 function useReveal(dep){
@@ -73,7 +72,9 @@ export default function Home(){
                   ].map(([icon, label]) => (
                     <li key={label} className="interest-tile flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 p-3 text-sm text-white/90">
                       <span className="interest-icon inline-block shrink-0 text-xl text-cyan-200" aria-hidden="true">{icon}</span>
-                      {label}
+                      {label === 'Hiking & Trekking'
+                        ? <a href="/travel/" rel="nofollow" className="interest-link rounded-sm underline decoration-cyan-200/60 underline-offset-4">{label}</a>
+                        : label}
                     </li>
                   ))}
                 </ul>
@@ -179,8 +180,6 @@ export default function Home(){
           </div>
         </div>
       </section>
-
-      <TravelSection />
 
 
       {/* Resume */}
