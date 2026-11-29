@@ -29,11 +29,12 @@ export default function Home(){
       <section id="home" className="relative">
         <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-24 pb-12 md:pb-24 grid md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-7">
-            <p className="mb-4 text-sm font-medium tracking-wide text-cyan-200">AI Automation Specialist · Kathmandu, Nepal</p>
+            <p className="mb-4 text-sm font-medium tracking-wide text-cyan-200">More than a Developer</p>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-tight">
               <span className="text-white/80">Hi, I’m</span> <span className="text-white">Nikesh Bhandari</span>
             </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">I’m a software engineer with a background in product design. I build AI workflows that take repetitive work off people’s plates, like turning support chats into tickets automatically.</p>
+            <p className="mt-5 text-xl font-semibold text-white">I build things. From ideas to reality.</p>
+            <p className="mt-3 max-w-xl text-lg leading-relaxed text-white/75">From coming up with ideas and designing interfaces to building entire ERP systems and automating workflows, I enjoy figuring out how things work and finding ways to make them better.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#projects" className="rounded-full bg-cyan-200 px-5 py-2.5 font-medium text-slate-950 transition hover:bg-cyan-100">View Projects</a>
               <a href="#resume" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">Get Resume</a>
@@ -52,12 +53,12 @@ export default function Home(){
       {/* About */}
       <section id="about" className="py-16 md:py-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="section-title">About Me</h2>
+          <h2 className="section-title">A little about me.</h2>
           <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
             <div className="md:col-span-7 text-white/70 leading-7 space-y-4 reveal">
-              <p>At Hitech Solution and Services, I work on support automation, internal engineering tools, and Tivora ERP.</p>
-              <p>I work with n8n, TypeScript, Next.js, Node.js, REST APIs, webhooks, and PostgreSQL. My product design background helps me turn complex workflows into interfaces people can use.</p>
-              <p>Outside of code, I sketch ideas, experiment with motion, and head outdoors for long hikes.</p>
+              <p>Curious about pretty much everything. I like messing around with ideas, sketching random stuff, building things, and seeing where they go. Sometimes it works, sometimes it doesn’t. That’s part of the fun.</p>
+              <p>I spend a lot of time figuring things out, probably overthinking some of them, and occasionally creating problems I didn’t have before.</p>
+              <p>When I’m not glued to a screen, you’ll probably find me outdoors, going on long hikes, exploring new places, or just scrolling the reels.</p>
             </div>
             <div className="md:col-span-5 reveal">
               <div className="w-full rounded-2xl border border-white/10 bg-white/5 p-6 md:p-7">
@@ -154,31 +155,12 @@ export default function Home(){
 
       <section id="education" className="py-16 md:py-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="section-title">Education & Community</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            <article className="card">
-              <h3 className="font-semibold">BSc (Hons) Computing</h3>
-              <p className="mt-2 text-sm text-white/75">Coventry University · Sep 2022 – Oct 2025</p>
-              <p className="mt-2 text-sm text-cyan-200">First Class Honours</p>
-            </article>
-            <article className="card">
-              <h3 className="font-semibold">Certificates</h3>
-              <ul className="mt-2 space-y-1 text-sm text-white/75">
-                <li>IoA Student Shark Tank Runner-up</li>
-                <li>AWS Concept</li>
-                <li>Intermediate Python</li>
-                <li>WordCamp Nepal 2025 Contributor Day</li>
-              </ul>
-            </article>
-            <article className="card">
-              <h3 className="font-semibold">Volunteering</h3>
-              <ul className="mt-2 space-y-1 text-sm text-white/75">
-                <li>TEDx Softwarica College · Organizer</li>
-                <li>Udhyam Hackathon · Organizer</li>
-                <li>GNOME Nepal · Event Photographer</li>
-              </ul>
-            </article>
-          </div>
+          <h2 className="section-title">Education</h2>
+          <article className="card">
+            <h3 className="font-semibold">BSc (Hons) Computing</h3>
+            <p className="mt-2 text-sm text-white/75">Coventry University · Sep 2022 – Oct 2025</p>
+            <p className="mt-2 text-sm text-white/75">First Class Honours</p>
+          </article>
         </div>
       </section>
 
