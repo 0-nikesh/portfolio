@@ -28,13 +28,14 @@ export default function Home(){
       {/* Hero */}
       <section id="home" className="relative">
         <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-24 pb-12 md:pb-24 grid md:grid-cols-12 gap-10 items-center">
-          <div className="md:col-span-7 space-y-6">
+          <div className="md:col-span-7">
+            <p className="mb-4 text-sm font-medium tracking-wide text-cyan-200">AI Automation Specialist · Kathmandu, Nepal</p>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-tight">
               <span className="text-white/80">Hi, I’m</span> <span className="text-white">Nikesh Bhandari</span>
             </h1>
-            <p className="text-lg text-white/70 max-w-2xl">AI Automation Specialist · Software Engineer</p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">View Projects</a>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">I’m a software engineer with a background in product design. I build AI workflows that take repetitive work off people’s plates, like turning support chats into tickets automatically.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#projects" className="rounded-full bg-cyan-200 px-5 py-2.5 font-medium text-slate-950 transition hover:bg-cyan-100">View Projects</a>
               <a href="#resume" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">Get Resume</a>
             </div>
           </div>
@@ -54,7 +55,7 @@ export default function Home(){
           <h2 className="section-title">About Me</h2>
           <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
             <div className="md:col-span-7 text-white/70 leading-7 space-y-4 reveal">
-              <p>I’m a computing graduate and software engineer in Kathmandu, Nepal. I build AI-assisted workflows, connect business systems, and develop enterprise software.</p>
+              <p>At Hitech Solution and Services, I work on support automation, internal engineering tools, and Tivora ERP.</p>
               <p>I work with n8n, TypeScript, Next.js, Node.js, REST APIs, webhooks, and PostgreSQL. My product design background helps me turn complex workflows into interfaces people can use.</p>
               <p>Outside of code, I sketch ideas, experiment with motion, and head outdoors for long hikes.</p>
             </div>
@@ -73,7 +74,7 @@ export default function Home(){
                     <li key={label} className="interest-tile flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 p-3 text-sm text-white/90">
                       <span className="interest-icon inline-block shrink-0 text-xl text-cyan-200" aria-hidden="true">{icon}</span>
                       {label === 'Hiking & Trekking'
-                        ? <a href="/travel/" rel="nofollow" className="interest-link rounded-sm underline decoration-cyan-200/60 underline-offset-4">{label}</a>
+                        ? <a href="/travel/" rel="nofollow" className="interest-link rounded-sm no-underline">{label}</a>
                         : label}
                     </li>
                   ))}
