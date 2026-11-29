@@ -97,7 +97,7 @@ export const projects = {
     youtubeId: '',
     pdfPath: '/assets/docs/enterprise.pdf',
     // pptxPath: '',
-    period: 'Jun 2024 – Aug 2024',
+    period: 'May 2024 – Aug 2024',
     org: 'Coventry University',
     category: 'aiml',
     skills: ['OpenCV','NLP','OCR','Speech Recognition','Robotics']

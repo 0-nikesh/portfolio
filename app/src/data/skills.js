@@ -1,9 +1,15 @@
 export const skillCategories = [
   {
+    id: 'automation',
+    emoji: '⚡',
+    label: 'AI & Business Automation',
+    skills: ['n8n', 'OpenAI', 'Webhooks', 'CRM Integrations', 'WhatsApp Cloud API', 'Redmine', 'Tawk.to']
+  },
+  {
     id: 'frameworks',
     emoji: '⚙️',
     label: 'Frameworks & Libraries',
-    skills: ['React.js', 'Node.js', 'Express.js', 'Flutter', 'Django REST Framework', 'Vite.js', 'Tailwind CSS']
+    skills: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'Flutter', 'Django REST Framework', 'Vite.js', 'Tailwind CSS']
   },
   {
     id: 'programming',

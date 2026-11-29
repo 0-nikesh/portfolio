@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { categories, projects } from '../data/projects'
 import SkillsSection from '../components/SkillsSection'
+import TravelSection from '../components/TravelSection'
+import { experience } from '../data/experience'
 
 function useReveal(dep){
   useEffect(()=>{
@@ -31,7 +33,7 @@ export default function Home(){
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-tight">
               <span className="text-white/80">Hi, I’m</span> <span className="text-white">Nikesh Bhandari</span>
             </h1>
-            <p className="text-lg text-white/70 max-w-2xl">Product Designer • UI/UX Designer • Frontend Developer</p>
+            <p className="text-lg text-white/70 max-w-2xl">AI Automation Specialist · Software Engineer</p>
             <div className="flex flex-wrap gap-3">
               <a href="#projects" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">View Projects</a>
               <a href="#resume" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">Get Resume</a>
@@ -40,7 +42,7 @@ export default function Home(){
           <div className="md:col-span-5 flex justify-center">
             <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72">
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 to-white/0 border border-white/20 shadow-glow"></div>
-              <img src="/assets/images/profile.jpg" alt="Portrait" width="576" height="576" className="relative z-10 w-full h-full object-cover rounded-2xl"/>
+              <img src="/assets/images/profile.jpg" alt="Portrait" width="576" height="576" className="portrait-enter relative z-10 w-full h-full object-cover rounded-2xl"/>
               <div className="absolute -inset-4 -z-10 bg-[conic-gradient(from_90deg_at_50%_50%,rgba(255,255,255,0.06),transparent_70%)] blur-2xl rounded-full"></div>
             </div>
           </div>
@@ -53,42 +55,27 @@ export default function Home(){
           <h2 className="section-title">About Me</h2>
           <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
             <div className="md:col-span-7 text-white/70 leading-7 space-y-4 reveal">
-              <p>I’m a multidisciplinary developer and designer who builds clean, accessible, and future-ready digital experiences.</p>
-              <p>I enjoy taking products from idea to execution, shaping concepts, wireframes, and polished frontends into cohesive systems. Lately, I’ve been exploring AI assistants and n8n Automation.</p>
+              <p>I’m a computing graduate and software engineer in Kathmandu, Nepal. I build AI-assisted workflows, connect business systems, and develop enterprise software.</p>
+              <p>I work with n8n, TypeScript, Next.js, Node.js, REST APIs, webhooks, and PostgreSQL. My product design background helps me turn complex workflows into interfaces people can use.</p>
               <p>Outside of code, I sketch ideas, experiment with motion, and head outdoors for long hikes.</p>
             </div>
             <div className="md:col-span-5 reveal">
               <div className="w-full rounded-2xl border border-white/10 bg-white/5 p-6 md:p-7">
                 <h3 className="text-lg font-semibold text-white mb-4">Talk to me about</h3>
-                <ul className="grid grid-cols-2 gap-x-8 gap-y-6">
-                  <li className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white">
-                      {/* Anime icon (TV) */}
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M8 3l4 4 4-4"/></svg>
-                    </span>
-                    <span className="text-white/90">Anime</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white">
-                      {/* Hiking icon (mountain) */}
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 20l7-12 4 7 5-9 4 14z"/></svg>
-                    </span>
-                    <span className="text-white/90">Hiking & Trekking</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white">
-                      {/* Sketch icon (pencil) */}
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M16.862 3.487a2.5 2.5 0 0 1 3.535 3.535L7.5 19.92l-4 1 1-4 13.362-13.433Z"/><path d="M15 6l3 3"/></svg>
-                    </span>
-                    <span className="text-white/90">Sketch</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white">
-                      {/* Motion icon (wave) */}
-                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 16s3-6 9-6 9 6 9 6"/><path d="M3 8s3 6 9 6 9-6 9-6"/></svg>
-                    </span>
-                    <span className="text-white/90">Motion</span>
-                  </li>
+                <ul className="grid grid-cols-2 gap-3">
+                  {[
+                    ['✦', 'Astrology'],
+                    ['📺', 'Anime'],
+                    ['⛰', 'Hiking & Trekking'],
+                    ['🎛', 'Gadgets'],
+                    ['✎', 'Sketching'],
+                    ['〰', 'Motion Design'],
+                  ].map(([icon, label]) => (
+                    <li key={label} className="interest-tile flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 p-3 text-sm text-white/90">
+                      <span className="interest-icon inline-block shrink-0 text-xl text-cyan-200" aria-hidden="true">{icon}</span>
+                      {label}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -141,140 +128,60 @@ export default function Home(){
       <section id="experience" className="py-16 md:py-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="section-title">Experience Journey</h2>
-          <p className="text-white/60 text-sm mt-2 mb-10">From design to product development</p>
-          
-          <div className="space-y-8">
-            {/* Stablecluster - Current Role */}
-            <div className="group relative rounded-xl border border-white/15 bg-white/5 p-6 hover:border-white/30 hover:bg-white/8 transition-all">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                <div>
-                  <h3 className="font-display text-lg text-white">Product Designer & Frontend Developer</h3>
-                  <p className="text-white/80 font-semibold mt-1">Stablecluster Pvt. Ltd.</p>
-                  <p className="text-white/50 text-sm mt-1">Kathmandu, Nepal</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-xs font-semibold border border-green-500/30">Current</span>
-                  <span className="text-white/60 text-sm whitespace-nowrap">Sep 2025 – Present</span>
-                </div>
-              </div>
-              <ul className="space-y-2 text-white/70 text-sm">
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Collaborated closely with Product Owner to analyze user feedback and business needs for an existing hosting system</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Conducted UX research to identify usability issues and opportunities for interface optimization</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Redesigned the platform's entire user interface to enhance accessibility, consistency, and overall user experience</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Developed and implemented the redesigned system while maintaining functional compatibility with existing architecture</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Worked within Agile framework, participating in sprint planning and review sessions to ensure timely delivery</span>
-                </li>
-              </ul>
-              <div className="flex flex-wrap gap-2 mt-4">
-                <span className="chip">UX Research</span>
-                <span className="chip">UI Redesign</span>
-                <span className="chip">Frontend Development</span>
-                <span className="chip">Agile</span>
-                <span className="chip">Product Strategy</span>
-              </div>
-            </div>
-
-            {/* Stablecluster - Previous Role */}
-            <div className="group relative rounded-xl border border-white/15 bg-white/5 p-6 hover:border-white/30 hover:bg-white/8 transition-all">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                <div>
-                  <h3 className="font-display text-lg text-white">Product Designer</h3>
-                  <p className="text-white/80 font-semibold mt-1">Stablecluster Pvt. Ltd.</p>
-                  <p className="text-white/50 text-sm mt-1">Kathmandu, Nepal</p>
-                </div>
-                <span className="text-white/60 text-sm whitespace-nowrap">Feb 2024 – Aug 2025</span>
-              </div>
-              <ul className="space-y-2 text-white/70 text-sm">
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Led end-to-end design and documentation for an Email & SMS Marketing SaaS system</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Worked closely with Product Owner, SEO, and Developers to define features, priorities, and release goals under Agile methodology</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Translated complex workflows into clear, intuitive user interfaces using Figma and system architecture diagrams</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Contributed to product strategy discussions and ensured design feasibility with technical teams</span>
-                </li>
-              </ul>
-              <div className="flex flex-wrap gap-2 mt-4">
-                <span className="chip">SaaS Design</span>
-                <span className="chip">Figma</span>
-                <span className="chip">Product Strategy</span>
-                <span className="chip">Documentation</span>
-                <span className="chip">Cross-functional Collaboration</span>
-              </div>
-            </div>
-
-            {/* Maina Devi Foundation */}
-            <div className="group relative rounded-xl border border-white/15 bg-white/5 p-6 hover:border-white/30 hover:bg-white/8 transition-all">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                <div>
-                  <h3 className="font-display text-lg text-white">Graphic Designer</h3>
-                  <p className="text-white/80 font-semibold mt-1">Maina Devi Foundation</p>
-                  <p className="text-white/50 text-sm mt-1">Kathmandu, Nepal</p>
-                </div>
-                <span className="text-white/60 text-sm whitespace-nowrap">Apr 2023 – Aug 2023</span>
-              </div>
-              <ul className="space-y-2 text-white/70 text-sm">
-                <li className="flex gap-2">
-                  <span className="text-white/40 mt-1">▸</span>
-                  <span>Designed and created engaging graphics and visual content for social media platforms to enhance brand visibility and user engagement</span>
-                </li>
-              </ul>
-              <div className="flex flex-wrap gap-2 mt-4">
-                <span className="chip">Graphic Design</span>
-                <span className="chip">Social Media</span>
-                <span className="chip">Brand Identity</span>
-                <span className="chip">Visual Content</span>
-              </div>
-            </div>
-          </div>
+          <ol className="ml-2 space-y-6 border-l border-cyan-200/25">
+            {experience.map(role => (
+              <li key={role.title} className="timeline-item">
+                <span className="timeline-dot !bg-cyan-200" aria-hidden="true" />
+                <article className="card">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-display text-lg">{role.title}</h3>
+                      <p className="mt-1 text-white/75">{role.company}</p>
+                    </div>
+                    <p className="text-sm text-white/65">{role.dates}</p>
+                  </div>
+                  <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-white/75">
+                    {role.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                </article>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Education */}
       <section id="education" className="py-16 md:py-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="section-title">Education</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className="section-title">Education & Community</h2>
+          <div className="grid gap-6 md:grid-cols-3">
             <article className="card">
-              <h3 className="font-semibold py-1">B.Sc (Hons) Computing</h3>
-              <p className="text-white/60 text-sm py-1">Affiliated to Coventry University</p>
-              <p className="text-white/50 text-xs py-1">First Class Honors</p>
+              <h3 className="font-semibold">BSc (Hons) Computing</h3>
+              <p className="mt-2 text-sm text-white/75">Coventry University · Sep 2022 – Oct 2025</p>
+              <p className="mt-2 text-sm text-cyan-200">First Class Honours</p>
             </article>
             <article className="card">
-              <h3 className="font-semibold py-1">+2 Science</h3>
-              <p className="text-white/60 text-sm  py-1">Affiliated to Tribhuvan University</p>
-              <p className="text-white/50 text-xs py-1">GPA 3.08</p>
+              <h3 className="font-semibold">Certificates</h3>
+              <ul className="mt-2 space-y-1 text-sm text-white/75">
+                <li>IoA Student Shark Tank Runner-up</li>
+                <li>AWS Concept</li>
+                <li>Intermediate Python</li>
+                <li>WordCamp Nepal 2025 Contributor Day</li>
+              </ul>
             </article>
             <article className="card">
-              <h3 className="font-semibold py-1">Secondary Education Education (SEE)</h3>
-              <p className="text-white/60 text-sm py-1">Samata Shiksha Niketan</p>
-              <p className="text-white/50 text-xs py-1">GPA 3.65</p>
+              <h3 className="font-semibold">Volunteering</h3>
+              <ul className="mt-2 space-y-1 text-sm text-white/75">
+                <li>TEDx Softwarica College · Organizer</li>
+                <li>Udhyam Hackathon · Organizer</li>
+                <li>GNOME Nepal · Event Photographer</li>
+              </ul>
             </article>
           </div>
         </div>
       </section>
+
+      <TravelSection />
+
 
       {/* Resume */}
       <section id="resume" className="py-16 md:py-24 border-t border-white/10">
@@ -324,7 +231,7 @@ export default function Home(){
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white/90"><path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Z" stroke="currentColor" strokeWidth="1.5"/><path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </span>
-                  <a href="mailto:bhandarinikesh93@gmail.com" className="text-lg underline hover:text-white">bhandarinikesh93@gmail.com</a>
+                  <a href="mailto:0nikesh0@gmail.com" className="text-lg underline hover:text-white">0nikesh0@gmail.com</a>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10">
@@ -342,7 +249,7 @@ export default function Home(){
 
 
               {/* Right : form */}
-                <form className="md:col-span-6 space-y-5" action="mailto:bhandarinikesh93@gmail.com" method="post" encType="text/plain">
+                <form className="md:col-span-6 space-y-5" action="mailto:0nikesh0@gmail.com" method="post" encType="text/plain">
                   <div className="space-y-2">
                     <label className="text-xs font-semibold text-white/60" htmlFor="c-name">NAME</label>
                     <input id="c-name" type="text" name="name" placeholder="Your Name" className="input" required />

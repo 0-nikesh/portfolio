@@ -12,6 +12,7 @@ export default function Header(){
           <li><a className="hover:text-white" href="/#projects">Projects</a></li>
           <li><a className="hover:text-white" href="/#experience">Experience</a></li>
           <li><a className="hover:text-white" href="/#education">Education</a></li>
+          <li><a className="hover:text-white" href="/#travel">Travel</a></li>
           <li><a className="hover:text-white" href="/#resume">Resume</a></li>
         </ul>
         <a href="#contact" className="hidden md:inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-white/10 transition">Contact</a>
@@ -26,6 +27,7 @@ export default function Header(){
             <li><a className="block" href="/#projects" onClick={()=>setOpen(false)}>Projects</a></li>
             <li><a className="block" href="/#experience" onClick={()=>setOpen(false)}>Experience</a></li>
             <li><a className="block" href="/#education" onClick={()=>setOpen(false)}>Education</a></li>
+            <li><a className="block" href="/#travel" onClick={()=>setOpen(false)}>Travel</a></li>
             <li><a className="block" href="/#resume" onClick={()=>setOpen(false)}>Resume</a></li>
             <li><a className="block" href="/#contact" onClick={()=>setOpen(false)}>Contact</a></li>
           </ul>

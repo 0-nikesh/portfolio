@@ -64,6 +64,10 @@ Edit `src/data/projects.js` and add entries keyed by `slug`:
 - PDF uses the browser’s inline PDF viewer in an iframe.
 - PPTX uses Microsoft Office web viewer embedded on your page; files must be accessible at your deployed URL.
 
+## Add a travel story
+
+Put your photos in `public/assets/travel/` and add a story to `src/data/travel.js`. Set `date` in YYYY-MM-DD format, `place`, and `story`. For each photo, add an object to `photos` with a `src` such as `/assets/travel/my-photo.jpg` and an `alt` description. Stories appear newest first.
+
 ## Deploy
 - Netlify: build command `npm run build`, publish `dist`
 - GitHub Pages: `npm run build` then serve `dist` (or use gh-pages workflow)

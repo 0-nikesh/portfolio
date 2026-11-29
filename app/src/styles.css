@@ -76,6 +76,36 @@
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
+#travel { scroll-margin-top: 4rem; }
+
+.interest-tile {
+  min-width: 0;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.interest-tile:hover {
+  border-color: rgb(165 243 252 / 45%);
+  background-color: rgb(34 211 238 / 9%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-enter { animation: portrait-enter 650ms ease-out both; }
+  .interest-tile:hover .interest-icon { animation: interest-pop 450ms ease-out; }
+}
+
+@keyframes portrait-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes interest-pop {
+  45% { transform: translateY(-3px) rotate(-12deg) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
