@@ -53,15 +53,17 @@ export default function Home(){
       {/* About */}
       <section id="about" className="py-16 md:py-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="section-title">A little about me.</h2>
-          <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
-            <div className="md:col-span-7 text-white/70 leading-7 space-y-4 reveal">
-              <p>Curious about pretty much everything. I like messing around with ideas, sketching random stuff, building things, and seeing where they go. Sometimes it works, sometimes it doesn’t. That’s part of the fun.</p>
-              <p>I spend a lot of time figuring things out, probably overthinking some of them, and occasionally creating problems I didn’t have before.</p>
-              <p>When I’m not glued to a screen, you’ll probably find me outdoors, going on long hikes, exploring new places, or just scrolling the reels.</p>
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-12 xl:gap-16">
+            <div>
+              <h2 className="section-title">A little about me.</h2>
+              <div className="max-w-prose space-y-4 leading-relaxed text-white/75 reveal">
+                <p>Curious about pretty much everything. I like messing around with ideas, sketching random stuff, building things, and seeing where they go. Sometimes it works, sometimes it doesn’t. That’s part of the fun.</p>
+                <p>I spend a lot of time figuring things out, probably overthinking some of them, and occasionally creating problems I didn’t have before.</p>
+                <p>When I’m not glued to a screen, you’ll probably find me outdoors, going on long hikes, exploring new places, or just scrolling the reels.</p>
+              </div>
             </div>
-            <div className="md:col-span-5 reveal">
-              <div className="w-full rounded-2xl border border-white/10 bg-white/5 p-6 md:p-7">
+            <div className="reveal">
+              <div className="w-full rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <h3 className="text-lg font-semibold text-white mb-4">Talk to me about</h3>
                 <ul className="grid grid-cols-2 gap-3">
                   {[
@@ -72,8 +74,8 @@ export default function Home(){
                     ['✎', 'Sketching'],
                     ['〰', 'Motion Design'],
                   ].map(([icon, label]) => (
-                    <li key={label} className="interest-tile flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 p-3 text-sm text-white/90">
-                      <span className="interest-icon inline-block shrink-0 text-xl text-cyan-200" aria-hidden="true">{icon}</span>
+                    <li key={label} className="interest-tile flex min-h-14 items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-2 py-2 text-sm leading-tight text-white/90 sm:px-3">
+                      <span className="interest-icon grid w-6 shrink-0 place-items-center text-lg leading-none text-cyan-200" aria-hidden="true">{icon}</span>
                       {label === 'Hiking & Trekking'
                         ? <a href="/travel/" rel="nofollow" className="interest-link rounded-sm no-underline">{label}</a>
                         : label}
