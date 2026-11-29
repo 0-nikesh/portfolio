@@ -123,7 +123,7 @@ export default function Project(){
                 />
               </div>
             ) : (
-              <img src={proj.img} alt="Project cover" className="w-full rounded-xl border border-white/15 bg-white/5 shadow-glow" />
+              <img src={proj.coverImg || proj.img} alt="Project cover" className="w-full rounded-xl border border-white/15 bg-white/5 shadow-glow" />
             )}
           </div>
         </div>
