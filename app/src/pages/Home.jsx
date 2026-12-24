@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { categories, projects } from '../data/projects'
-import SkillsSection from '../components/SkillsSection'
+import { ImpactPosts } from './Impact'
 import { experience } from '../data/experience'
 
 function useReveal(dep){
@@ -20,21 +20,20 @@ export default function Home(){
     return firstWithProjects?.key || categories[0]?.key
   })
   useReveal(active)
-  const navigate = useNavigate()
   const list = useMemo(()=> Object.values(projects).filter(p => p.category === active), [active])
 
   return (
-    <>
+    <main>
       {/* Hero */}
       <section id="home" className="relative">
         <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-24 pb-12 md:pb-24 grid md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-7">
-            <p className="mb-4 text-sm font-medium tracking-wide text-cyan-200">More than a Developer</p>
+            <p className="mb-4 text-sm font-medium tracking-wide text-cyan-200">Software Engineer · AI Automation &amp; Scalable Systems</p>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-tight">
               <span className="text-white/80">Hi, I’m</span> <span className="text-white">Nikesh Bhandari</span>
             </h1>
-            <p className="mt-5 text-xl font-semibold text-white">I build things. From ideas to reality.</p>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-white/75">From coming up with ideas and designing interfaces to building entire ERP systems and automating workflows, I enjoy figuring out how things work and finding ways to make them better.</p>
+            <p className="mt-5 text-xl font-semibold text-white">I build enterprise software and automate the work around it.</p>
+            <p className="mt-3 max-w-xl text-lg leading-relaxed text-white/75">I work across full-stack development and AI automation. When an application slows down as it scales, I use traces, metrics and load tests to find the bottleneck and check what helped.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#projects" className="rounded-full bg-cyan-200 px-5 py-2.5 font-medium text-slate-950 transition hover:bg-cyan-100">View Projects</a>
               <a href="#resume" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">Get Resume</a>
@@ -43,10 +42,19 @@ export default function Home(){
           <div className="md:col-span-5 flex justify-center">
             <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72">
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 to-white/0 border border-white/20 shadow-glow"></div>
-              <img src="/assets/images/profile.jpg" alt="Portrait" width="576" height="576" className="portrait-enter relative z-10 w-full h-full object-cover rounded-2xl"/>
+              <img src="/assets/images/profile.jpg" alt="Nikesh Bhandari" width="576" height="576" className="portrait-enter relative z-10 w-full h-full object-cover rounded-2xl"/>
               <div className="absolute -inset-4 -z-10 bg-[conic-gradient(from_90deg_at_50%_50%,rgba(255,255,255,0.06),transparent_70%)] blur-2xl rounded-full"></div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="impact" className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-12">
+          <h2 className="section-title">Engineering Impact</h2>
+          <p className="text-white/75 mb-8">Two investigations into how a multi-tenant ERP behaves under load, from tracing a single request to testing changes across companies.</p>
+          <ImpactPosts />
+          <a href="/impact/" className="inline-block mt-10 text-cyan-200 underline underline-offset-4">All engineering notes →</a>
         </div>
       </section>
 
@@ -58,7 +66,7 @@ export default function Home(){
               <h2 className="section-title">A little about me.</h2>
               <div className="max-w-prose space-y-4 leading-relaxed text-white/75 reveal">
                 <p>Curious about pretty much everything. I like messing around with ideas, sketching random stuff, building things, and seeing where they go. Sometimes it works, sometimes it doesn’t. That’s part of the fun.</p>
-                <p>I spend a lot of time figuring things out, probably overthinking some of them, and occasionally creating problems I didn’t have before.</p>
+                <p>I started in product design. I still sketch the steps someone takes to finish a task before deciding what to build or automate.</p>
                 <p>When I’m not glued to a screen, you’ll probably find me outdoors, going on long hikes, exploring new places, or just scrolling the reels.</p>
               </div>
             </div>
@@ -96,25 +104,21 @@ export default function Home(){
             <div className="text-sm text-white/60">Select a category</div>
           </div>
           <div className="relative mt-6">
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory" aria-label="Project categories">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory" role="group" aria-label="Project categories">
               {categories.map(c => (
-                <button key={c.key} className="category-pill" aria-selected={c.key===active} onClick={()=>setActive(c.key)}>{c.label}</button>
+                <button key={c.key} className="category-pill" aria-pressed={c.key===active} onClick={()=>setActive(c.key)}>{c.label}</button>
               ))}
             </div>
           </div>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {list.map(p => (
-              <article
+              <Link
                 key={p.slug}
                 className="group rounded-xl border border-white/15 bg-white/5 overflow-hidden hover:bg-white/10 transition reveal cursor-pointer"
-                tabIndex={0}
-                role="button"
-                aria-label={`View project: ${p.title}`}
-                onClick={() => navigate(`/project/${encodeURIComponent(p.slug)}`)}
-                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') navigate(`/project/${encodeURIComponent(p.slug)}`) }}
+                to={`/project/${encodeURIComponent(p.slug)}`}
               >
                 <div className="aspect-video overflow-hidden bg-white/5">
-                  <img src={p.img} alt={p.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-105"/>
+                  <img src={p.img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-105"/>
                 </div>
                 <div className="p-4 space-y-1">
                   <h3 className="font-semibold">{p.title}</h3>
@@ -123,7 +127,7 @@ export default function Home(){
                     View <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
                   </span> */}
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
@@ -155,6 +159,7 @@ export default function Home(){
         </div>
       </section>
 
+
       <section id="education" className="py-16 md:py-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="section-title">Education</h2>
@@ -171,33 +176,18 @@ export default function Home(){
       <section id="resume" className="py-16 md:py-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="section-title">Resume</h2>
-          <div className="grid md:grid-cols-12 gap-10 items-start">
-            {/* Copy + CTAs */}
-            <div className="md:col-span-5 text-white/70 space-y-4">
-              <p className="max-w-lg">Download my latest resume or contact me for opportunities. I’m open to freelance and full‑time roles.</p>
-              <div className="flex gap-3">
-                <a href="/assets/docs/nikesh-cv.pdf" target="_blank" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">Open PDF</a>
-                <a href="/assets/docs/nikesh-cv.pdf" download className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">Download</a>
-                <a href="#contact" className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10 transition">Contact</a>
+          <div className="grid md:grid-cols-2 gap-8 items-start">
+            <div className="space-y-5">
+              <p className="text-white/80">I’m open to freelance and full-time roles. View my experience in the full résumé or get in touch.</p>
+              <div className="flex flex-wrap gap-3">
+                <a href="/assets/docs/nikesh-cv.pdf" target="_blank" rel="noreferrer" className="rounded-full bg-cyan-200 text-black px-5 py-2.5">Open PDF</a>
+                <a href="/assets/docs/nikesh-cv.pdf" download className="rounded-full border border-white/20 px-5 py-2.5 hover:bg-white/10">Download</a>
+                <a href="#contact" className="px-3 py-2.5 underline">Contact</a>
               </div>
             </div>
-            {/* Preview */}
-            <div className="md:col-span-7">
-              <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 shadow-glow h-[520px] md:h-[640px] lg:h-[720px]">
-                {/* Action bar */}
-                <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-2 bg-black/30 backdrop-blur border-b border-white/10">
-                  <span className="text-xs text-white/60">Resume Preview</span>
-                  <div className="flex items-center gap-2">
-                    <a href="/assets/docs/nikesh-cv.pdf" target="_blank" rel="noreferrer" className="text-xs rounded-full border border-white/20 px-3 py-1 hover:bg-white/10">Open</a>
-                    <a href="/assets/docs/nikesh-cv.pdf" download className="text-xs rounded-full border border-white/20 px-3 py-1 hover:bg-white/10">Download</a>
-                  </div>
-                </div>
-                <object data="/assets/docs/nikesh-cv.pdf#view=FitH" type="application/pdf" className="w-full h-full">
-                  <iframe src="/assets/docs/nikesh-cv.pdf#toolbar=0&navpanes=0" title="Resume preview" loading="lazy" className="w-full h-full" />
-                  <div className="p-4 text-white/70 text-sm">Your browser can’t display PDFs inline. <a className="underline hover:text-white" href="/assets/docs/nikesh-cv.pdf" target="_blank" rel="noreferrer">Open the resume</a>.</div>
-                </object>
-              </div>
-            </div>
+            <a href="/assets/docs/nikesh-cv.pdf" target="_blank" rel="noreferrer" className="block max-w-sm">
+              <img src="/assets/docs/nikesh-cv-preview.webp" width="952" height="1348" alt="First page of Nikesh Bhandari’s résumé. Open the full PDF." className="rounded-lg" />
+            </a>
           </div>
         </div>
       </section>
@@ -258,6 +248,6 @@ export default function Home(){
           </div>
         </div>
       </section>
-    </>
+    </main>
   )
 }

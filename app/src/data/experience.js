@@ -1,12 +1,14 @@
 export const experience = [
   {
     title: 'AI Automation Specialist',
-    company: 'Hitech Solution and Services Private Limited',
+    company: 'HiTech Solutions and Services Pvt. Ltd.',
     dates: 'Aug 2026 – Present',
     highlights: [
       'Integrated Tawk.to and Redmine to turn support conversations into structured tickets.',
       'Built an engineering knowledge retrieval system for AI-assisted development and contributed to Redmine customer portal and helpdesk improvements.',
-      'Contribute to Tivora ERP, API integrations, CI/CD automation, and Ubuntu deployments.',
+      'Contributed full-stack ERP features and API integrations, automated CI/CD workflows and supported Ubuntu deployments.',
+      'Investigated ERP crashes and analyzed load tests to help coordinate changes that cut p95 page time by 94% in controlled UAT on the same hardware.',
+      'Helped instrument the ERP with metrics, distributed traces and structured logs to distinguish database delays from time spent waiting in application queues.',
     ],
   },
   {

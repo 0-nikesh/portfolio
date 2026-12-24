@@ -45,7 +45,7 @@ export const projects = {
     skills: ['Branding','UI/UX','Design Systems','SaaS','Project Management']
   },
 
-  // Featured — Hosting Platform Redesign
+  // Featured hosting Platform Redesign
   'hosting-redesign': {
     slug: 'hosting-redesign',
     title: 'PrabhuHost - Web Hosting Platform Redesign',
@@ -200,7 +200,7 @@ export const projects = {
   'learnscape': {
     slug: 'learnscape',
     title: 'Learnscape – AI-driven VR Learning (Runner-up, IoA Shark Tank)',
-    desc: 'An immersive AI+VR learning platform designed for students in remote regions — runner-up at IoA Student Shark Tank (Spring 2025).',
+    desc: 'An immersive AI+VR learning platform designed for students in remote regions. Runner-up at IoA Student Shark Tank (Spring 2025).',
     img: '/assets/images/learnscape-640.jpg',
     coverImg: '/assets/images/learnscape-1280.jpg',
     repo: '',
@@ -215,7 +215,7 @@ export const projects = {
     category: 'awards',
     skills: ['AI','VR','EducationTech','Product Design'],
     credentials: [
-      'Runner-up — Spring 2025 IoA Student Shark Tank',
+      'Runner-up, Spring 2025 IoA Student Shark Tank',
       'Certificate available (uploaded)'
     ]
   }

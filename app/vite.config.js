@@ -10,6 +10,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        impact: fileURLToPath(new URL('./impact/index.html', import.meta.url)),
+        observability: fileURLToPath(new URL('./case-studies/enterprise-observability/index.html', import.meta.url)),
+        erp: fileURLToPath(new URL('./case-studies/erp-scalability/index.html', import.meta.url)),
         travel: fileURLToPath(new URL('./travel/index.html', import.meta.url)),
       },
     },

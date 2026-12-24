@@ -2,14 +2,32 @@ export const skillCategories = [
   {
     id: 'automation',
     emoji: '⚡',
-    label: 'AI & Business Automation',
-    skills: ['n8n', 'OpenAI', 'Webhooks', 'CRM Integrations', 'WhatsApp Cloud API', 'Redmine', 'Tawk.to']
+    label: 'AI & Automation',
+    skills: ['AI agents', 'LLM integrations', 'Enterprise workflows', 'n8n', 'OpenAI', 'Webhooks', 'CRM Integrations', 'WhatsApp Cloud API', 'Redmine', 'Tawk.to']
   },
   {
     id: 'frameworks',
     emoji: '⚙️',
-    label: 'Frameworks & Libraries',
-    skills: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'Flutter', 'Django REST Framework', 'Vite.js', 'Tailwind CSS']
+    label: 'Full-Stack Engineering',
+    skills: ['TypeScript', 'NestJS', 'REST APIs', 'React.js', 'Next.js', 'Node.js', 'Express.js', 'Flutter', 'Django REST Framework', 'Vite.js', 'Tailwind CSS']
+  },
+  {
+    id: 'architecture',
+    emoji: '🏗️',
+    label: 'System Architecture',
+    skills: ['Enterprise architecture', 'Multi-tenancy', 'Application replication', 'Caching', 'Load balancing', 'nginx']
+  },
+  {
+    id: 'performance',
+    emoji: '📈',
+    label: 'Performance Engineering',
+    skills: ['Load testing', 'Stress testing', 'CPU profiling', 'Memory optimization', 'Performance benchmarking']
+  },
+  {
+    id: 'observability',
+    emoji: '🔎',
+    label: 'Observability & Reliability',
+    skills: ['Prometheus', 'Grafana', 'Tempo', 'Loki', 'OpenTelemetry', 'Application metrics', 'Distributed tracing']
   },
   {
     id: 'programming',
@@ -26,8 +44,8 @@ export const skillCategories = [
   {
     id: 'databases',
     emoji: '🧱',
-    label: 'Databases & Backend',
-    skills: ['MongoDB', 'Firebase', 'PostgreSQL', 'Database Design', 'Normalization (1NF–3NF)', 'ER Diagrams', 'API Architecture']
+    label: 'Database Engineering',
+    skills: ['Prisma', 'PgBouncer', 'Connection management', 'Query optimization', 'MongoDB', 'Firebase', 'PostgreSQL', 'Database Design', 'Normalization (1NF–3NF)', 'ER Diagrams', 'API Architecture']
   },
     {
     id: 'uiux',

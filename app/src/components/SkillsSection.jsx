@@ -5,8 +5,8 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="py-16 md:py-24 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-6">
-        <h2 className="section-title">Tools & Technologies</h2>
-        <p className="text-white/60 text-sm mt-2 mb-8">A quick snapshot of the stacks I use, grouped by category.</p>
+        <h2 className="section-title">Technical expertise</h2>
+        <p className="text-white/60 text-sm mt-2 mb-8">From product design and full-stack delivery to measuring how systems behave under load.</p>
         
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {skillCategories.map((cat) => (
@@ -15,7 +15,7 @@ export default function SkillsSection() {
               className="rounded-xl border border-white/20 bg-white/5 shadow-glow overflow-hidden"
             >
               <div className="p-4 flex items-center gap-3">
-                <span className="text-3xl" role="img" aria-label={cat.label}>{cat.emoji}</span>
+                <span className="text-3xl" aria-hidden="true">{cat.emoji}</span>
                 <div className="flex-1">
                   <h3 className="font-semibold text-sm leading-tight">{cat.label}</h3>
                   <p className="text-xs text-white/50 mt-0.5">{cat.skills.length} skills</p>
